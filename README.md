@@ -46,6 +46,7 @@ git sparse-checkout add CID22 gb82-sc qoi-benchmark
 | [JXL](#jxl) | 188 | 88 MB | BSD-3-Clause | JPEG XL decoder conformance |
 | [PNGSuite](#pngsuite) | 178 | 720 KB | Freeware | PNG decoder conformance |
 | [APNG Conformance](#apng-conformance) | 31 | 184 KB | CC0 | Animated PNG conformance |
+| [PNG iDOT](png-idot/README.md) | 31 | 4.5 MB | CC0/MIT | Apple `iDOT` parallel-decode PNGs: real, adversarial, generated |
 | [GIF Conformance](#gif-conformance) | 39 | 208 KB | CC0 | GIF animation conformance |
 | [TIFF Conformance](#tiff-conformance) | 154 | 12 MB | MIT/CC0/libtiff/Various | TIFF decoder conformance & robustness |
 | [WebP Conformance](#webp-conformance) | 230 | 1.3 MB | Various | WebP decoder conformance |
@@ -628,6 +629,8 @@ codec-corpus/
 │   │   ├── valid/, invalid/, non-conformant/, crash-repro/
 │   ├── pngsuite/                    # PNG — 176 files (Freeware)
 │   ├── png-conformance/             # PNG edge cases — 11 files
+│   ├── png-idot/                    # Apple iDOT parallel PNG — 31 files (CC0/MIT)
+│   │   ├── apple/, adversarial/, synthetic/, generate.py, README.md
 │   ├── apng-conformance/            # APNG — 31 files (CC0, generated)
 │   │   ├── valid/, invalid/, edge/, generate.py, README.md
 │   ├── gif-conformance/             # GIF — 39 files (CC0, generated)

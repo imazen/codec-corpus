@@ -1,0 +1,132 @@
+{
+  "bad_adler.png": {
+    "note": "valid segments, wrong Adler-32 trailer (serial: warning or strict error)",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "bfinal_in_segment0.png": {
+    "note": "segment 0 ends with BFINAL; a serial decoder runs out of rows",
+    "parallel_usable": false,
+    "serial_ok": false
+  },
+  "boundary_row_average.png": {
+    "note": "segment 1 starts with filter average, which reads segment 0's last row",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "boundary_row_paeth.png": {
+    "note": "segment 1 starts with filter paeth, which reads segment 0's last row",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "boundary_row_up.png": {
+    "note": "segment 1 starts with filter up, which reads segment 0's last row",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "complete_stream_in_segment0.png": {
+    "note": "segment 0 is a whole zlib stream; serial decode ends after 300 rows",
+    "parallel_usable": false,
+    "serial_ok": false
+  },
+  "idot_after_idat.png": {
+    "note": "iDOT after the image data (must be ignored)",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "interlaced_with_idot.png": {
+    "note": "Adam7 image with an iDOT chunk (segments are meaningless here)",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "no_flush_at_offset.png": {
+    "note": "no flush: segment 1 starts mid-block in a single deflate stream",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "row_counts_disagree_with_stream.png": {
+    "note": "table rows 299/301 but the flush is after row 300",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "sync_flush_backrefs.png": {
+    "note": "sync flush keeps the window: segment 1 back-references segment 0",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_first_offset_wrong.png": {
+    "note": "segment 0 does not start at the first IDAT; offsets not increasing",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_gap_rows.png": {
+    "note": "rows 290..300 belong to no segment",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_huge_n.png": {
+    "note": "N = 2^32 - 1 with a 28-byte body",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_n0.png": {
+    "note": "N = 0",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_n1.png": {
+    "note": "N = 1",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_offset_mid_chunk.png": {
+    "note": "segment 1 offset points inside an IDAT chunk",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_offset_to_iend.png": {
+    "note": "segment 1 offset points past the end of the file",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_overlapping_rows.png": {
+    "note": "both segments claim all rows (Buchanan's race_condition shape)",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_rows_exceed_height.png": {
+    "note": "row counts sum past the image height",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "table_truncated.png": {
+    "note": "chunk length not 4 + 12N",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "two_idot_chunks.png": {
+    "note": "a second iDOT before the real one",
+    "parallel_usable": false,
+    "serial_ok": true
+  },
+  "valid_n2_apple_layout.png": {
+    "note": "Apple's layout: two halves, 16 KiB IDAT chunks, iDOT right before IDAT",
+    "parallel_usable": true,
+    "serial_ok": true
+  },
+  "valid_n2_one_row_first.png": {
+    "note": "1 / H-1 split (the shape Apple accepted in Buchanan's files)",
+    "parallel_usable": true,
+    "serial_ok": true
+  },
+  "valid_n3_uneven.png": {
+    "note": "three uneven segments, one IDAT chunk each",
+    "parallel_usable": true,
+    "serial_ok": true
+  },
+  "valid_n8.png": {
+    "note": "eight segments split across 8 KiB IDAT chunks",
+    "parallel_usable": true,
+    "serial_ok": true
+  }
+}
